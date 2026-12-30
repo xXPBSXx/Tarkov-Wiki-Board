@@ -1,47 +1,196 @@
 # Tarkov Wiki Board
 
-[Deutsch](LIESMICH.md)
-
 The [Escape from Tarkov wiki](https://escapefromtarkov.fandom.com/) as an endless
-inventory grid for your second screen: open several quests, arrange their parts freely,
-colour and label them, with the interactive maps of the wiki next to them.
+inventory grid for your second screen. Open several quests at once, arrange their parts
+like items in your stash, colour and label them, and keep the interactive map next to them.
 
-![A board with a quest and the interactive map of Customs](docs/board.png)
+**[Download the setup](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest)** ·
+[Quick start](#quick-start) · [Examples](#examples) · [How to](#how-to) ·
+[Controls](#controls) · [Help](#help) · [Deutsch](LIESMICH.md)
+
+![Two quests on coloured areas, the interactive map of Customs and a list for the next raid](docs/board.png)
+
+- **Every wiki page falls apart into elements**: objectives, guide, rewards, tables and pictures, each one movable
+- **Interactive maps of all 13 locations** with exits, spawns, keys, stashes and photos
+- **Uniform tiles** that fit together without gaps, and a button that tidies up
+- **Everything stays**: after a restart the board looks exactly as you left it
 
 ## Install
 
-Download `Tarkov-Wiki-Board-Setup-….exe` from the
-[latest release](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest) and run it.
-It needs Windows 10 or 11 (64-bit) and no administrator rights.
+1. Download `Tarkov-Wiki-Board-Setup-….exe` from the [latest release](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest).
+2. Run it. It needs Windows 10 or 11 (64-bit) and no administrator rights.
+3. If Windows shows "Windows protected your PC", choose "More info" → "Run anyway".
+   The setup is not signed, that is why Windows asks.
 
-The setup is not signed, so Windows may show "Windows protected your PC". Continue with
-"More info" → "Run anyway".
+## Quick start
+
+1. **Search**: press `Ctrl+F`, type the name of a quest, item or map, and press `Enter`.
+   The page lands on the grid as a block of elements.
+2. **Look around**: move with `W` `A` `S` `D`, zoom with the mouse wheel.
+3. **Arrange**: grab an element and drop it somewhere. It goes to the next free place.
+4. **Clean up**: remove what you do not need with the cross or `Del`.
+5. **Close the program** whenever you like. Everything is saved as you go.
+
+![The search with its hits](docs/search.png)
+
+## Examples
+
+### Two quests, one raid
+
+The picture at the top was made like this:
+
+1. Open `Passion for Ergonomics` and `Operation Aquarius`. Both are on Customs.
+2. Click the brush, pick red and drag around the first quest, then blue around the second.
+3. Click "T", then the free space above a quest, and type the name of the trader.
+4. Click the map button → "On the grid" → "Customs".
+5. Add a yellow area with texts next to it: what to bring, where to go first.
+
+> [!TIP]
+> To move a whole quest, right-click one of its elements → "Select whole page", then drag
+> any of them.
+
+### Which door does this key open?
+
+1. Click the link `Dorm room 206 key` in the quest. The page of the key is added next to it.
+2. In the list of the map, type `dorm room 206` into "Search markers".
+3. Click the hit. The map marks the door and shows which key it needs.
+
+![The door of dorm room 206 marked on the map of Customs](docs/key.png)
+
+### Only stashes and exits
+
+1. Click "Hide all" at the top of the list.
+2. Switch on "PMC" below "Extractions" and "Cache" below "Loot Containers".
+3. Click a marker to see a photo of the place. Click the photo to enlarge it.
+
+![Customs with only the stashes and PMC exits, and the photo of a stash](docs/stash.png)
+
+### Building a weapon for Mechanic
+
+Open `Gunsmith - M4A1`. The required values, the shopping list with trader and loyalty
+level, and the pictures of the finished weapon are next to each other. Every part in the
+list is a link to its own page.
+
+![The quest Gunsmith M4A1 with its shopping list and the finished weapon](docs/weapon.png)
+
+### The map on its own screen
+
+1. Click the map button → "In its own window" → "Lighthouse".
+2. Drag the window to another screen. It is there again after a restart.
+3. Click the pin to keep it on top of other windows.
+
+<img src="docs/window.png" width="600" alt="Lighthouse as an interactive map in its own window">
+
+## How to
+
+### Group with colours
+
+Click the brush, pick a colour and drag over the grid. Hold `Ctrl` while dragging to remove
+colour. `Esc` ends colouring. You can also right-click an element and pick a colour there,
+which colours the cells below it.
+
+<img src="docs/colour.png" width="700" alt="Colouring the area of a quest">
+
+### Write your own texts
+
+Click "T" and then the place for the text. Size, colour and background are in the bar above
+it. `Ctrl+Enter` or a click elsewhere finishes, a double-click edits it again.
+
+<img src="docs/text.png" width="420" alt="Typing a text on the grid">
+
+### Tidy up
+
+The tile button gives everything uniform sizes and closes the gaps. Every page stays a block
+of its own, and what lies on a colour stays there. With several elements selected, only those
+are tidied up. If you do not like it, press `Ctrl+Z`.
+
+![The same quest before and after tidying up](docs/tidy.png)
+
+### Change sizes
+
+Drag the bottom right corner. The size changes in whole tiles, with `Shift` in single cells.
+A double-click on the corner fits the element to its content. Long tables scroll with
+`Shift` + mouse wheel.
+
+### Use the menu of an element
+
+A right-click opens colours and actions for the element or for its whole page.
+
+<img src="docs/menu.png" width="600" alt="The menu of an element">
+
+### Use the interactive map
+
+| In the list | What it does |
+|---|---|
+| Eye | shows or hides a category or a whole group |
+| Arrow in front of a category | lists its markers, a click jumps to one |
+| "Show all" / "Hide all" | everything at once |
+| "Search markers" | finds markers by name |
+| Arrow at the edge of the list | hides the list, for more room |
+| "Reset view" | back to the view of the wiki |
+
+The two lists in the title switch to another location or to one of the ordinary map pictures
+of the wiki, such as 2D and 3D maps.
+
+### Keep several boards
+
+"+" at the top left adds a board, for example one per trader or location. Double-click the
+name to rename it, right-click it to delete the board.
+
+### Move to another computer
+
+Close the program and copy the folder `%LOCALAPPDATA%\Tarkov Wiki Board` to the same place on
+the other computer.
+
+### Use it without installing
+
+Put `Tarkov-Wiki-Board.exe` into a folder and create a folder named `data` next to it. The
+program then keeps everything in there.
 
 ## Controls
 
 | Action | How |
 |---|---|
-| Open a page | search at the top, click a result or press Enter (Ctrl+F jumps to the search) |
-| Camera | WASD or arrow keys, or drag with the right or middle mouse button |
+| Search the wiki | `Ctrl+F`, choose with the arrow keys, open with `Enter` |
+| Move the camera | `W` `A` `S` `D` or arrow keys, or drag the empty grid; right or middle mouse button anywhere |
 | Zoom | mouse wheel |
-| Move an element | grab and drag it; the camera follows at the edge of the window |
-| Resize | bottom right corner, in whole tiles (hold Shift for single cells); double-click it to fit |
-| Tidy up | tile button: same sizes, no gaps; with several elements selected only those |
-| Remove | cross or Del; a whole page through the right-click menu |
-| Follow a link | click it, the page is added as a new block |
-| Colour the grid | brush, pick a colour, drag; Ctrl removes colour |
-| Text | "T", then click into the grid |
-| Map | map button: on the grid or in its own window; change map and version with the lists in its title |
-| Interactive map | version "Interactive": the eyes show and hide categories, the arrow in front lists their markers; click a marker for its description, click the photo to enlarge it |
-| Several boards | "+" at the top left |
-| Undo | Ctrl+Z / Ctrl+Y |
+| Show everything | `Home` |
+| Look at one element closely | double-click, again to go back |
+| Move an element | drag it; at the edge of the window the camera follows |
+| Select several | `Ctrl` + click, or `Shift` + drag over the empty grid |
+| Select everything | `Ctrl+A` |
+| Change the size | bottom right corner; `Shift` for single cells, double-click to fit |
+| Scroll inside an element | `Shift` + mouse wheel, or its scroll bar |
+| Remove | cross or `Del` |
+| Undo / redo | `Ctrl+Z` / `Ctrl+Y` |
+| Cancel, end colouring or typing | `Esc` |
 
-Everything is saved as you go, in `%LOCALAPPDATA%\Tarkov Wiki Board`. Updates leave that
-folder alone, and uninstalling asks about it. If there is a folder named `data` next to the
-exe, that one is used instead, so the program also runs without being installed.
+## Help
 
-If the wiki wants to check that you are human, a window with exactly that check appears.
-Everything continues by itself afterwards.
+**Pictures are missing.** They need the
+[Microsoft Edge WebView2 Runtime](https://go.microsoft.com/fwlink/p/?LinkId=2124703), which most
+computers already have. Texts work without it.
+
+**A window asks whether I am human.** That is the check of the wiki. Answer it once and the
+pictures continue by themselves. If you closed the window, click the message at the bottom
+of the board.
+
+**The wiki has changed.** Elements stay as they were when you opened them. For the current
+version, right-click → "Remove whole page" and open the page again.
+
+**I removed something by mistake.** Press `Ctrl+Z`, or open the page again: only the missing
+elements are added.
+
+**Does it work offline?** Boards and everything you have opened before do. New pages need the
+internet.
+
+**Does it touch the game?** No. It is a program with its own window that only loads content
+from the wiki. It does not read or change anything in the game.
+
+**How do I update?** Close the program and run the new setup. Your boards stay. Uninstalling
+asks whether they should be deleted too.
+
+Something else? [Open an issue](https://github.com/xXPBSXx/Tarkov-Wiki-Board/issues).
 
 ## Build
 
@@ -54,6 +203,6 @@ This needs [Rust](https://rustup.rs) and [Inno Setup 6](https://jrsoftware.org/i
 ## Notice
 
 A fan project, not affiliated with Battlestate Games or Fandom. The program loads the
-content directly from the wiki when you open it; that content, also in the picture above, is licensed under
-[CC BY-NC-SA](https://www.fandom.com/licensing). It does not read or change anything in
-the game.
+content directly from the wiki when you open it. That content, also in the pictures above,
+comes from the contributors of the wiki and is licensed under
+[CC BY-NC-SA](https://www.fandom.com/licensing).
