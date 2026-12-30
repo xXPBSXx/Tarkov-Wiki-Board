@@ -6,7 +6,7 @@ like items in your stash, colour and label them, and keep the interactive map ne
 
 **[Download the setup](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest)** ·
 [Quick start](#quick-start) · [Examples](#examples) · [How to](#how-to) ·
-[Controls](#controls) · [Help](#help) · [Deutsch](LIESMICH.md)
+[Controls](#controls) · [Help](#help) · [Support](#support) · [Deutsch](LIESMICH.md)
 
 ![Two quests on coloured areas, the interactive map of Customs and a list for the next raid](docs/board.png)
 
@@ -191,6 +191,16 @@ from the wiki. It does not read or change anything in the game.
 asks whether they should be deleted too.
 
 Something else? [Open an issue](https://github.com/xXPBSXx/Tarkov-Wiki-Board/issues).
+
+## Support
+
+The program is free and stays free. If it helps you in your raids and you would like to
+support my work on it, you can buy me a coffee:
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/xxpbsxx)
+
+Tips are voluntary and do not unlock anything. A bug report or an idea in the
+[issues](https://github.com/xXPBSXx/Tarkov-Wiki-Board/issues) helps just as much.
 
 ## Build
 

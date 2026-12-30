@@ -7,7 +7,7 @@ daneben.
 
 **[Setup herunterladen](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest)** ·
 [Schnellstart](#schnellstart) · [Beispiele](#beispiele) · [Anleitungen](#anleitungen) ·
-[Bedienung](#bedienung) · [Hilfe](#hilfe) · [English](README.md)
+[Bedienung](#bedienung) · [Hilfe](#hilfe) · [Unterstützen](#unterstützen) · [English](README.md)
 
 ![Zwei Quests auf farbigen Flächen, die interaktive Karte von Customs und eine Liste für den nächsten Raid](docs/board.png)
 
@@ -201,6 +201,16 @@ aus der Wiki lädt. Es liest und verändert nichts am Spiel.
 bleiben. Die Deinstallation fragt, ob sie auch gelöscht werden sollen.
 
 Etwas anderes? [Schreib ein Issue](https://github.com/xXPBSXx/Tarkov-Wiki-Board/issues).
+
+## Unterstützen
+
+Das Programm ist kostenlos und bleibt es auch. Wenn es dir in deinen Raids hilft und du
+meine Arbeit daran unterstützen möchtest, kannst du mir einen Kaffee ausgeben:
+
+[![Auf Ko-fi unterstützen](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/xxpbsxx)
+
+Spenden sind freiwillig und schalten nichts frei. Ein Fehlerbericht oder eine Idee in den
+[Issues](https://github.com/xXPBSXx/Tarkov-Wiki-Board/issues) hilft genauso.
 
 ## Bauen
 
