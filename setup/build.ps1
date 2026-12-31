@@ -1,5 +1,5 @@
 # Builds the program, as a setup and as a zip, into target\setup.
-# Needs Rust and Inno Setup 6: winget install JRSoftware.InnoSetup
+# Needs Rust and PowerShell 7.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $out = Join-Path $root 'target\setup'
@@ -42,11 +42,8 @@ try {
         Set-Content (Join-Path $out 'licenses.txt') -Encoding utf8
 
     $version = ($meta.packages | Where-Object name -eq 'tarkov-wiki-board').version
-    $iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" |
-        Where-Object { Test-Path $_ } | Select-Object -First 1
-    if (!$iscc) { throw 'Inno Setup 6 is missing' }
-    & $iscc /Qp "/DVersion=$version" (Join-Path $PSScriptRoot 'setup.iss')
-    if ($LASTEXITCODE) { throw 'ISCC failed' }
+    $msi = Join-Path $out "Tarkov-Wiki-Board-$version.msi"
+    & (Join-Path $PSScriptRoot 'msi.ps1') -Exe $exe -Licenses (Join-Path $out 'licenses.txt') -Icon (Join-Path $root 'icon.ico') -Version $version -Out $msi
 
     # The same program without the setup.
     $zip = Join-Path $out "Tarkov-Wiki-Board-$version.zip"
@@ -56,7 +53,7 @@ try {
     Copy-Item (Join-Path $out 'licenses.txt') $dir
     Compress-Archive $dir $zip -Force
 
-    foreach ($f in (Join-Path $out "Tarkov-Wiki-Board-Setup-$version.exe"), $zip) {
+    foreach ($f in $msi, $zip) {
         "{0}  {1}" -f (Get-FileHash $f -Algorithm SHA256).Hash.ToLower(), (Split-Path $f -Leaf)
     }
 } finally {

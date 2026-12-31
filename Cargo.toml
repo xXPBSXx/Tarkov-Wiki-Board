@@ -1,6 +1,6 @@
 [package]
 name = "tarkov-wiki-board"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "Escape from Tarkov wiki as an endless inventory grid"
 publish = false

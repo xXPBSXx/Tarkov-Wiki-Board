@@ -1,4 +1,4 @@
-# Tests and builds every push. A tag such as v1.0.1 also makes a draft of the
+# Tests and builds every push. A tag such as v1.0.2 also makes a draft of the
 # release, with the files built here and a proof of where they come from.
 name: Build
 
@@ -40,23 +40,22 @@ jobs:
       - run: ./setup/build.ps1
       - name: Install, compare and uninstall
         run: |
-          $quiet = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
-          $dir = Join-Path $env:RUNNER_TEMP 'installed'
-          $p = Start-Process (Get-Item target/setup/*Setup*.exe) -ArgumentList ($quiet + "/DIR=$dir") -Wait -PassThru
+          $msi = (Get-Item target/setup/*.msi).FullName
+          $dir = "$env:LOCALAPPDATA/Programs/Tarkov Wiki Board"
+          $p = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn' -Wait -PassThru
           if ($p.ExitCode) { throw "The setup ended with $($p.ExitCode)" }
           Expand-Archive target/setup/*.zip (Join-Path $env:RUNNER_TEMP 'unpacked')
           $built = (Get-FileHash target/dist/tarkov-wiki-board.exe).Hash
           foreach ($f in "$dir/Tarkov-Wiki-Board.exe", "$env:RUNNER_TEMP/unpacked/Tarkov Wiki Board/Tarkov-Wiki-Board.exe") {
               if ((Get-FileHash $f).Hash -ne $built) { throw "$f is not the program that was built" }
           }
-          Start-Process "$dir/unins000.exe" -ArgumentList $quiet -Wait
-          foreach ($i in 1..40) { if (Test-Path $dir) { Start-Sleep -Milliseconds 500 } }
-          if (Test-Path $dir) { throw 'The setup leaves files behind' }
+          $p = Start-Process msiexec -ArgumentList '/x', "`"$msi`"", '/qn' -Wait -PassThru
+          if ($p.ExitCode -or (Test-Path $dir)) { throw "Uninstalling ended with $($p.ExitCode)" }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
           path: |
-            target/setup/*.exe
+            target/setup/*.msi
             target/setup/*.zip
           if-no-files-found: error
           retention-days: 14

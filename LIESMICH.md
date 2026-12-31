@@ -20,7 +20,7 @@ Das Programm selbst ist auf Englisch, wie die Wiki.
 
 ## Installieren
 
-1. `Tarkov-Wiki-Board-Setup-….exe` von der [Release-Seite](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest) herunterladen.
+1. `Tarkov-Wiki-Board-….msi` von der [Release-Seite](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest) herunterladen.
 2. Starten. Es braucht Windows 10 oder 11 (64 Bit), aber keine Administratorrechte.
 3. Zeigt Windows „Der Computer wurde durch Windows geschützt“, wähle „Weitere
    Informationen“ → „Trotzdem ausführen“. Windows fragt, weil das Setup nicht signiert ist.
@@ -30,15 +30,15 @@ Lieber ohne Setup? `Tarkov-Wiki-Board-….zip` enthält dasselbe Programm: entpa
 
 ### Ist der Download sicher?
 
-Manche Virenscanner verdächtigen unsignierte Setups grundsätzlich. Du musst mir nicht einfach
+Manche Virenscanner verdächtigen unsignierte Programme grundsätzlich. Du musst mir nicht einfach
 glauben:
 
-- **Öffentlich gebaut.** Seit Version 1.0.1 baut [GitHub](https://github.com/xXPBSXx/Tarkov-Wiki-Board/actions)
+- **Öffentlich gebaut.** Seit Version 1.0.2 baut [GitHub](https://github.com/xXPBSXx/Tarkov-Wiki-Board/actions)
   jedes Release direkt aus dem Code in diesem Repository, nicht mein Computer.
 - **Nachprüfbar.** Mit der [GitHub CLI](https://cli.github.com) kannst du prüfen, dass deine
   Datei genau die dort gebaute ist:
 
-      gh attestation verify Tarkov-Wiki-Board-Setup-1.0.1.exe -R xXPBSXx/Tarkov-Wiki-Board
+      gh attestation verify Tarkov-Wiki-Board-1.0.2.msi -R xXPBSXx/Tarkov-Wiki-Board
 
 - **Oder [selbst bauen](#bauen).**
 
@@ -216,7 +216,8 @@ Seiten brauchen das Internet.
 aus der Wiki lädt. Es liest und verändert nichts am Spiel.
 
 **Wie aktualisiere ich?** Programm schließen und das neue Setup starten. Deine Boards
-bleiben. Die Deinstallation fragt, ob sie auch gelöscht werden sollen.
+bleiben, auch wenn du das Programm deinstallierst. Willst du sie auch löschen, entferne den
+Ordner `%LOCALAPPDATA%\Tarkov Wiki Board`.
 
 Etwas anderes? [Schreib ein Issue](https://github.com/xXPBSXx/Tarkov-Wiki-Board/issues).
 
@@ -236,7 +237,7 @@ Spenden sind freiwillig und schalten nichts frei. Ein Fehlerbericht oder eine Id
     cargo test --release                              # Bedienung, Seiten, Prüffenster
     cargo test --release --test board -- --ignored    # Suche in der echten Wiki
 
-Nötig sind [Rust](https://rustup.rs) und [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+Nötig sind [Rust](https://rustup.rs) und [PowerShell 7](https://github.com/PowerShell/PowerShell).
 
 ## Hinweis
 

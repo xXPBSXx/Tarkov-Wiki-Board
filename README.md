@@ -17,7 +17,7 @@ like items in your stash, colour and label them, and keep the interactive map ne
 
 ## Install
 
-1. Download `Tarkov-Wiki-Board-Setup-….exe` from the [latest release](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest).
+1. Download `Tarkov-Wiki-Board-….msi` from the [latest release](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest).
 2. Run it. It needs Windows 10 or 11 (64-bit) and no administrator rights.
 3. If Windows shows "Windows protected your PC", choose "More info" → "Run anyway".
    The setup is not signed, that is why Windows asks.
@@ -27,14 +27,14 @@ it and start `Tarkov-Wiki-Board.exe`.
 
 ### Is the download safe?
 
-Some virus scanners suspect unsigned setups in general. You do not have to take my word for it:
+Some virus scanners suspect unsigned programs in general. You do not have to take my word for it:
 
-- **Built in public.** Since version 1.0.1, [GitHub](https://github.com/xXPBSXx/Tarkov-Wiki-Board/actions)
+- **Built in public.** Since version 1.0.2, [GitHub](https://github.com/xXPBSXx/Tarkov-Wiki-Board/actions)
   builds every release directly from the code in this repository, not my computer.
 - **Verifiable.** With the [GitHub CLI](https://cli.github.com) you can check that your file is
   exactly the one built there:
 
-      gh attestation verify Tarkov-Wiki-Board-Setup-1.0.1.exe -R xXPBSXx/Tarkov-Wiki-Board
+      gh attestation verify Tarkov-Wiki-Board-1.0.2.msi -R xXPBSXx/Tarkov-Wiki-Board
 
 - **Or [build it yourself](#build).**
 
@@ -204,8 +204,9 @@ internet.
 **Does it touch the game?** No. It is a program with its own window that only loads content
 from the wiki. It does not read or change anything in the game.
 
-**How do I update?** Close the program and run the new setup. Your boards stay. Uninstalling
-asks whether they should be deleted too.
+**How do I update?** Close the program and run the new setup. Your boards stay, also
+when you uninstall the program. To delete them too, remove the folder
+`%LOCALAPPDATA%\Tarkov Wiki Board`.
 
 Something else? [Open an issue](https://github.com/xXPBSXx/Tarkov-Wiki-Board/issues).
 
@@ -225,7 +226,7 @@ Tips are voluntary and do not unlock anything. A bug report or an idea in the
     cargo test --release                              # controls, pages, check window
     cargo test --release --test board -- --ignored    # search in the real wiki
 
-This needs [Rust](https://rustup.rs) and [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+This needs [Rust](https://rustup.rs) and [PowerShell 7](https://github.com/PowerShell/PowerShell).
 
 ## Notice
 
