@@ -22,6 +22,22 @@ like items in your stash, colour and label them, and keep the interactive map ne
 3. If Windows shows "Windows protected your PC", choose "More info" → "Run anyway".
    The setup is not signed, that is why Windows asks.
 
+You would rather not run a setup? `Tarkov-Wiki-Board-….zip` contains the same program: unpack
+it and start `Tarkov-Wiki-Board.exe`.
+
+### Is the download safe?
+
+Some virus scanners suspect unsigned setups in general. You do not have to take my word for it:
+
+- **Built in public.** Since version 1.0.1, [GitHub](https://github.com/xXPBSXx/Tarkov-Wiki-Board/actions)
+  builds every release directly from the code in this repository, not my computer.
+- **Verifiable.** With the [GitHub CLI](https://cli.github.com) you can check that your file is
+  exactly the one built there:
+
+      gh attestation verify Tarkov-Wiki-Board-Setup-1.0.1.exe -R xXPBSXx/Tarkov-Wiki-Board
+
+- **Or [build it yourself](#build).**
+
 ## Quick start
 
 1. **Search**: press `Ctrl+F`, type the name of a quest, item or map, and press `Enter`.
@@ -144,8 +160,9 @@ the other computer.
 
 ### Use it without installing
 
-Put `Tarkov-Wiki-Board.exe` into a folder and create a folder named `data` next to it. The
-program then keeps everything in there.
+Unpack `Tarkov-Wiki-Board-….zip` from the [latest release](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest).
+To carry your boards along, for example on a USB stick, create a folder named `data` next to
+`Tarkov-Wiki-Board.exe`. The program then keeps everything in there.
 
 ## Controls
 
@@ -204,7 +221,7 @@ Tips are voluntary and do not unlock anything. A bug report or an idea in the
 
 ## Build
 
-    pwsh setup/build.ps1                              # program and setup, into target\setup
+    pwsh setup/build.ps1                              # program as setup and zip, into target\setup
     cargo test --release                              # controls, pages, check window
     cargo test --release --test board -- --ignored    # search in the real wiki
 

@@ -25,6 +25,23 @@ Das Programm selbst ist auf Englisch, wie die Wiki.
 3. Zeigt Windows „Der Computer wurde durch Windows geschützt“, wähle „Weitere
    Informationen“ → „Trotzdem ausführen“. Windows fragt, weil das Setup nicht signiert ist.
 
+Lieber ohne Setup? `Tarkov-Wiki-Board-….zip` enthält dasselbe Programm: entpacken und
+`Tarkov-Wiki-Board.exe` starten.
+
+### Ist der Download sicher?
+
+Manche Virenscanner verdächtigen unsignierte Setups grundsätzlich. Du musst mir nicht einfach
+glauben:
+
+- **Öffentlich gebaut.** Seit Version 1.0.1 baut [GitHub](https://github.com/xXPBSXx/Tarkov-Wiki-Board/actions)
+  jedes Release direkt aus dem Code in diesem Repository, nicht mein Computer.
+- **Nachprüfbar.** Mit der [GitHub CLI](https://cli.github.com) kannst du prüfen, dass deine
+  Datei genau die dort gebaute ist:
+
+      gh attestation verify Tarkov-Wiki-Board-Setup-1.0.1.exe -R xXPBSXx/Tarkov-Wiki-Board
+
+- **Oder [selbst bauen](#bauen).**
+
 ## Schnellstart
 
 1. **Suchen**: `Strg+F` drücken, den Namen einer Quest, eines Gegenstands oder einer Map
@@ -154,8 +171,9 @@ Computer an dieselbe Stelle kopieren.
 
 ### Ohne Installation benutzen
 
-`Tarkov-Wiki-Board.exe` in einen Ordner legen und daneben einen Ordner `data` anlegen. Dann
-speichert das Programm alles dort.
+`Tarkov-Wiki-Board-….zip` von der [Release-Seite](https://github.com/xXPBSXx/Tarkov-Wiki-Board/releases/latest)
+entpacken. Sollen die Boards mitkommen, zum Beispiel auf einem USB-Stick, lege neben
+`Tarkov-Wiki-Board.exe` einen Ordner `data` an. Dann speichert das Programm alles dort.
 
 ## Bedienung
 
@@ -214,7 +232,7 @@ Spenden sind freiwillig und schalten nichts frei. Ein Fehlerbericht oder eine Id
 
 ## Bauen
 
-    pwsh setup/build.ps1                              # Programm und Setup nach target\setup
+    pwsh setup/build.ps1                              # Programm als Setup und ZIP nach target\setup
     cargo test --release                              # Bedienung, Seiten, Prüffenster
     cargo test --release --test board -- --ignored    # Suche in der echten Wiki
 
