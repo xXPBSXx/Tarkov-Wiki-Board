@@ -1,4 +1,4 @@
-# Builds the program and its setup into target\setup.
+# Builds the program, as a setup and as a zip, into target\setup.
 # Needs Rust and Inno Setup 6: winget install JRSoftware.InnoSetup
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
@@ -47,8 +47,18 @@ try {
     if (!$iscc) { throw 'Inno Setup 6 is missing' }
     & $iscc /Qp "/DVersion=$version" (Join-Path $PSScriptRoot 'setup.iss')
     if ($LASTEXITCODE) { throw 'ISCC failed' }
-    $setup = Join-Path $out "Tarkov-Wiki-Board-Setup-$version.exe"
-    "{0}  {1}" -f (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower(), (Split-Path $setup -Leaf)
+
+    # The same program without the setup.
+    $zip = Join-Path $out "Tarkov-Wiki-Board-$version.zip"
+    $dir = Join-Path $out 'zip\Tarkov Wiki Board'
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    Copy-Item $exe (Join-Path $dir 'Tarkov-Wiki-Board.exe')
+    Copy-Item (Join-Path $out 'licenses.txt') $dir
+    Compress-Archive $dir $zip -Force
+
+    foreach ($f in (Join-Path $out "Tarkov-Wiki-Board-Setup-$version.exe"), $zip) {
+        "{0}  {1}" -f (Get-FileHash $f -Algorithm SHA256).Hash.ToLower(), (Split-Path $f -Leaf)
+    }
 } finally {
     $env:CARGO_ENCODED_RUSTFLAGS = $null
     Pop-Location
