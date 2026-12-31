@@ -5,8 +5,6 @@ fn main() {
         r.set_icon("icon.ico");
         r.set("ProductName", "Tarkov Wiki Board");
         r.set("FileDescription", "Tarkov Wiki Board");
-        r.set("CompanyName", "xXPBSXx");
-        r.set("OriginalFilename", "Tarkov-Wiki-Board.exe");
         if let Err(e) = r.compile() {
             println!("cargo:warning=no program icon: {e}");
         }
